@@ -1,0 +1,64 @@
+{
+  "id": "serpapi-search",
+  "name": "SerpApi Search",
+  "description": "SerpApi web search provider plugin for OpenClaw",
+  "version": "1.0.0",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "apiKey": {
+        "type": "string",
+        "description": "SerpApi API key"
+      },
+      "cacheTtl": {
+        "type": "number",
+        "description": "Cache TTL in seconds",
+        "minimum": 60,
+        "maximum": 86400,
+        "default": 3600
+      },
+      "rateLimit": {
+        "type": "number",
+        "description": "Rate limit per hour",
+        "minimum": 1,
+        "maximum": 1000,
+        "default": 50
+      },
+      "defaultLocation": {
+        "type": "string",
+        "description": "Default location for searches",
+        "default": "cn"
+      },
+      "defaultLanguage": {
+        "type": "string",
+        "description": "Default language for searches",
+        "default": "zh-cn"
+      }
+    },
+    "required": ["apiKey"]
+  },
+  "uiHints": {
+    "apiKey": {
+      "label": "SerpApi API Key",
+      "sensitive": true,
+      "placeholder": "Enter your SerpApi API key"
+    },
+    "cacheTtl": {
+      "label": "Cache TTL (seconds)",
+      "description": "How long to cache search results"
+    },
+    "rateLimit": {
+      "label": "Rate Limit (per hour)",
+      "description": "Maximum searches per hour"
+    },
+    "defaultLocation": {
+      "label": "Default Location",
+      "description": "Default country code for searches"
+    },
+    "defaultLanguage": {
+      "label": "Default Language",
+      "description": "Default language code for searches"
+    }
+  }
+}
